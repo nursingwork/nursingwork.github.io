@@ -5,12 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <!-- 這是網域根目錄 https://nursingwork.github.io/ 的入口頁。
        用途：讓 Google 正確顯示網站名稱「職醫守護島」（網站名稱只讀網域根目錄的設定），
-       並引導訪客進入放在 /tph-oh-island/ 的正式網站。請勿在這個 repository 建立名為 tph-oh-island 的資料夾。 -->
+       並引導訪客進入放在 /tph-oh-island/ 的正式網站。請勿在這個 repository 建立名為 tph-oh-island 的資料夾。
+       畫面中的海圖（<svg class="chart">）由 tph-oh-island 的 chart-svg.js 產生：
+       在 tph-oh-island 資料夾執行 node chart-svg.js landing，把印出來的 <svg>…</svg> 整段換掉即可。 -->
   <title>職醫守護島｜衛生福利部臺北醫院 職業醫學科</title>
   <meta name="description" content="職醫守護島是衛生福利部臺北醫院職業醫學科的服務導覽網站：職業病與傷害診治門診、企業特約臨場健康服務、職能復健與勞動能力減損鑑定。本院為勞動部職業傷病診治網絡醫院。">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://nursingwork.github.io/">
-  <meta name="theme-color" content="#060913">
+  <meta name="theme-color" content="#3db7d8">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_TW">
   <meta property="og:site_name" content="職醫守護島">
@@ -48,56 +50,190 @@
     gtag('config', 'G-D66JKDGD3F', { allow_google_signals: false, allow_ad_personalization_signals: false });
   </script>
 
+  <!-- 標題用圓體（只下載畫面上用到的字，不阻擋畫面顯示；下載失敗就用裝置內建字型） -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@800&amp;display=swap&amp;text=%E8%81%B7%E9%86%AB%E5%AE%88%E8%AD%B7%E5%B3%B6N%E8%87%BA%E5%8C%97%E9%99%A2%E6%A5%AD%E5%AD%B8%E7%A7%91%E5%8D%B1%E5%AE%B3%E8%A9%95%E4%BC%B0%E5%B7%A5%E4%BD%9C%E7%92%B0%E5%A2%83%E9%81%A9%E6%80%A7%E5%93%A1%E6%87%89%E7%97%85%E8%88%87%E5%82%B7%E8%A8%BA%E6%B2%BB%E8%83%BD%E5%BE%A9%E5%81%A5%E9%87%8D%E8%BF%94%E5%A0%B4%E5%9B%9B%E5%A4%A7%E8%A8%88%E7%95%AB%E6%8C%87%E5%B0%8E%E6%B3%95%E8%A6%8F%E8%AB%AE%E8%A9%A2%E6%AA%A2%E5%88%86%E6%9E%90%E5%BA%B7%E7%AE%A1%E7%90%86%E5%8B%9E%E9%91%91%E5%AE%9A%E5%8B%95%E5%8A%9B%E6%B8%9B%E6%90%8D%E6%96%B0%E8%8E%8A%E5%8D%80%E4%BA%94%E8%82%A1%E4%B8%89%E6%9D%BF%E6%A9%8B%E4%B8%AD%E5%92%8C%E5%B8%82" media="print" onload="this.media='all'">
+
   <style>
-    :root { --bg: #060913; --card: #0f172a; --line: rgba(255,255,255,0.1); --text: #e2e8f0; --muted: #94a3b8; --green: #84c845; --blue: #2b9fe2; }
+    /* 「海圖」風格：海水、沙岸、深藍墨色，和 3D 版的島是同一片海 */
+    :root {
+      --ink: #0a2a43; --ink-2: #1d4563; --paper: #fbf8f1; --sand: #f7ecd2; --cliff: #d8bd84;
+      --sea-1: #8adbea; --sea-2: #4fc0dc; --sea-3: #2ba3cc; --sea-4: #1583b6;
+      --leaf: #549620; --blue: #0070b0;
+      --round: "Chiron GoRound TC", "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", system-ui, sans-serif;
+    }
     * { box-sizing: border-box; }
     html, body { margin: 0; }
     body {
-      min-height: 100vh; background: radial-gradient(ellipse at 50% 0%, #10264a 0%, var(--bg) 60%); color: var(--text);
+      min-height: 100vh; min-height: 100dvh; color: var(--ink);
       font-family: "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", system-ui, sans-serif;
-      display: flex; align-items: center; justify-content: center;
-      padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+      background:
+        repeating-linear-gradient(60deg, rgba(255,255,255,0.07) 0 1px, transparent 1px 132px),
+        repeating-linear-gradient(150deg, rgba(255,255,255,0.07) 0 1px, transparent 1px 132px),
+        radial-gradient(90% 70% at 68% 46%, var(--sea-1) 0%, var(--sea-2) 42%, var(--sea-3) 78%, var(--sea-4) 100%);
+      background-attachment: fixed;
     }
-    main { width: 100%; max-width: 560px; text-align: center; }
-    .logo { width: 76px; height: 76px; border-radius: 20px; background: #fff; padding: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
-    h1 { margin: 20px 0 4px; font-size: 32px; letter-spacing: 0.04em; color: #fff; }
-    .sub { margin: 0; color: var(--muted); font-size: 15px; }
-    .lead { margin: 22px auto 26px; max-width: 470px; line-height: 1.8; font-size: 15px; }
-    .actions { display: flex; flex-direction: column; gap: 10px; }
-    .btn { display: block; padding: 15px 18px; border-radius: 16px; text-decoration: none; font-weight: 700; font-size: 16px; }
-    .btn-primary { background: linear-gradient(90deg, #0070b0, #549620); color: #fff; box-shadow: 0 8px 24px rgba(0,112,176,0.35); }
-    .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--line); }
-    .btn:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
-    ul { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; text-align: left; }
-    li { background: rgba(15,23,42,0.7); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 13px; color: var(--text); }
-    footer { margin-top: 28px; font-size: 12px; color: var(--muted); line-height: 1.8; }
-    footer a { color: var(--green); }
-    @media (max-width: 420px) { h1 { font-size: 27px; } ul { grid-template-columns: 1fr; } }
+    /* 圖框：海圖四周的雙線 */
+    body::before { content: ""; position: fixed; inset: 10px; border: 1.5px solid rgba(255,255,255,0.7); border-radius: 6px; pointer-events: none; z-index: 5;
+      box-shadow: inset 0 0 0 5px rgba(255,255,255,0), inset 0 0 0 6px rgba(255,255,255,0.3); }
+
+    main {
+      max-width: 1240px; min-height: 100vh; min-height: 100dvh; margin: 0 auto;
+      padding: max(34px, env(safe-area-inset-top)) max(34px, env(safe-area-inset-right)) max(30px, env(safe-area-inset-bottom)) max(34px, env(safe-area-inset-left));
+      display: grid; align-content: center; gap: 22px 40px;
+      grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+      grid-template-areas: "brand map" "intro map" "legend map" "foot map";
+    }
+    .brand { grid-area: brand; align-self: end; }
+    .intro { grid-area: intro; }
+    .map { grid-area: map; align-self: center; margin: 0; position: relative; }
+    .legend { grid-area: legend; }
+    footer { grid-area: foot; }
+
+    .logo { width: 64px; height: 64px; border-radius: 18px; background: #fff; padding: 7px; box-shadow: 0 8px 22px rgba(10,42,67,0.22); display: block; }
+    h1 { margin: 18px 0 2px; font-family: var(--round); font-weight: 800; font-size: clamp(44px, 6vw, 72px); line-height: 1.08; letter-spacing: 0.02em; color: var(--ink);
+      text-shadow: 0 2px 0 rgba(255,255,255,0.45); }
+    .sub { margin: 0; font-size: 16px; font-weight: 700; color: var(--ink-2); letter-spacing: 0.04em; }
+    .lead { margin: 0 0 20px; max-width: 30em; line-height: 1.85; font-size: 16px; color: var(--ink); }
+
+    .actions { display: grid; gap: 10px; max-width: 400px; }
+    .btn { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 20px; border-radius: 18px; text-decoration: none; font-weight: 800; font-size: 16px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease; }
+    .btn::after { content: "→"; font-weight: 800; transition: transform 0.18s ease; }
+    .btn:hover::after, .btn:focus-visible::after { transform: translateX(4px); }
+    .btn:active { transform: translateY(1px) scale(0.99); }
+    .btn-primary { background: linear-gradient(90deg, var(--blue), var(--leaf)); color: #fff; font-size: 18px; padding: 18px 22px; box-shadow: 0 10px 26px rgba(10,42,67,0.32), inset 0 1px 0 rgba(255,255,255,0.3); }
+    .btn-primary:hover { box-shadow: 0 14px 32px rgba(10,42,67,0.4), inset 0 1px 0 rgba(255,255,255,0.3); transform: translateY(-2px); }
+    .btn-secondary { background: var(--paper); color: var(--ink); box-shadow: 0 6px 16px rgba(10,42,67,0.16); }
+    .btn-secondary:hover { background: #fff; transform: translateY(-1px); }
+    a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+    /* 圖例：服務項目 */
+    .legend ul { list-style: none; margin: 0; padding: 14px 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 9px 14px;
+      background: rgba(251,248,241,0.92); border-radius: 20px; box-shadow: 0 8px 22px rgba(10,42,67,0.14); max-width: 440px; }
+    .legend li { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.35; border-radius: 8px; transition: color 0.15s ease; }
+    .legend li::before { content: ""; flex: none; width: 13px; height: 11.3px; background: var(--c, var(--leaf)); clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
+    footer { font-size: 13px; color: var(--ink); line-height: 1.8; }
+    footer a { color: var(--ink); font-weight: 700; text-underline-offset: 3px; }
+
+    /* ===== 海圖 ===== */
+    .chart { display: block; width: 100%; height: auto; max-height: min(86vh, 820px); overflow: visible; font-family: var(--round); font-weight: 800; }
+    .chart-shoal polygon, .chart-shoal circle { fill: rgba(255,255,255,0.2); stroke: rgba(255,255,255,0.2); stroke-width: 12; stroke-linejoin: round; }
+    .chart-routes line { stroke: #fff; stroke-opacity: 0.85; stroke-width: 1.8; stroke-dasharray: 5 7; stroke-linecap: round; }
+    .chart-isles { filter: drop-shadow(0 7px 5px rgba(10,60,95,0.22)); }
+    .isle-cliff, .islet-cliff { fill: var(--cliff); stroke: var(--cliff); stroke-width: 5; stroke-linejoin: round; }
+    .isle-top, .islet-top { fill: var(--sand); stroke: var(--sand); stroke-width: 5; stroke-linejoin: round; }
+    .isle-tile { stroke-width: 1.5; stroke-linejoin: round; }
+    .isle-icon { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .isle text { font-size: 11.5px; letter-spacing: 0.02em; }
+    .islet text { font-size: 11.5px; fill: var(--ink); paint-order: stroke; stroke: rgba(255,255,255,0.55); stroke-width: 3px; stroke-linejoin: round; }
+    .chart-compass circle { fill: rgba(255,255,255,0.18); stroke: rgba(255,255,255,0.8); stroke-width: 1.5; }
+    .chart-compass path { fill: var(--ink); }
+    .chart-compass path.s { fill: #fff; }
+    .chart-compass text { font-size: 11px; fill: var(--ink); }
+    .chart a { cursor: pointer; outline: none; }
+    .isle, .islet { transform-box: fill-box; transform-origin: 50% 60%; transition: transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.3); }
+    .chart a:hover .isle, .chart a:focus-visible .isle, .isle.is-hot { transform: translateY(-6px) scale(1.04); }
+    .chart a:hover .islet, .chart a:focus-visible .islet { transform: translateY(-3px) scale(1.08); }
+    .chart a:active .isle, .chart a:active .islet { transform: translateY(1px) scale(0.98); }
+    .chart a:focus-visible .isle-top, .chart a:focus-visible .islet-top { stroke: var(--ink); }
+    .map-hint { margin: 2px 0 0; text-align: center; font-size: 13px; font-weight: 700; color: var(--ink); }
+    .map-pause { position: absolute; right: 0; bottom: 0; border: 0; border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 12px; font-weight: 700; color: var(--ink);
+      background: rgba(251,248,241,0.85); cursor: pointer; box-shadow: 0 4px 12px rgba(10,42,67,0.14); }
+    .map-pause:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+    /* 動態：島由中央往外浮出、航線畫出來；之後只剩海水輕輕起伏與航線流動，可以暫停 */
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes surface { from { opacity: 0; transform: translateY(16px) scale(0.6); } to { opacity: 1; transform: none; } }
+      @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+      @keyframes flow { to { stroke-dashoffset: -24; } }
+      @keyframes lap { 0%, 100% { stroke-width: 10; } 50% { stroke-width: 17; } }
+      .chart-shoal { animation: fadeIn 0.8s ease backwards; }
+      .chart-shoal polygon, .chart-shoal circle { animation: lap 5.5s ease-in-out infinite; }
+      .isle { animation: surface 0.75s cubic-bezier(0.2, 0.9, 0.3, 1.25) backwards; animation-delay: calc(0.2s + var(--i) * 0.2s); }
+      .chart-routes line { animation: fadeIn 0.6s ease backwards, flow 1.8s linear infinite; animation-delay: calc(1s + var(--i) * 0.08s), 0s; }
+      .islet { animation: surface 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.25) backwards; animation-delay: calc(1.2s + var(--i) * 0.08s); }
+      .chart-compass { animation: fadeIn 0.8s ease 1.5s backwards; }
+      .brand, .intro, .legend, footer { animation: fadeIn 0.7s ease backwards; }
+      .intro { animation-delay: 0.15s; } .legend { animation-delay: 0.3s; } footer { animation-delay: 0.4s; }
+      .map.paused .chart-shoal polygon, .map.paused .chart-shoal circle, .map.paused .chart-routes line { animation-play-state: paused; }
+    }
+    @media (prefers-reduced-motion: reduce) { .map-pause { display: none; } .isle, .islet, .btn, .btn::after { transition: none; } }
+
+    /* ===== 手機與窄螢幕：海圖在上、說明在下，一欄 ===== */
+    @media (max-width: 899px) {
+      main { grid-template-columns: minmax(0, 1fr); grid-template-areas: "brand" "map" "intro" "legend" "foot"; align-content: start; gap: 16px; max-width: 560px;
+        padding: max(26px, env(safe-area-inset-top)) 22px max(28px, env(safe-area-inset-bottom)); }
+      .brand { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; }
+      .logo { grid-row: 1 / span 2; width: 58px; height: 58px; }
+      h1 { margin: 0; font-size: clamp(34px, 10.5vw, 44px); }
+      .sub { font-size: 13px; }
+      /* 手機只放八座島：海圖放大、置中，外圍的地區島在 3D 版裡看 */
+      .map { overflow: hidden; margin: 0 -22px; }
+      .chart { width: 170%; max-width: none; margin: -47% 0 -42% -35%; max-height: none; }
+      .chart-regions, .chart-routes, .chart-compass, .chart-shoal circle { display: none; }
+      .map-pause { right: 22px; bottom: 6px; }
+      .map-hint { margin-top: -4px; position: relative; }
+      .lead { margin-bottom: 16px; font-size: 15.5px; }
+      .actions { max-width: none; }
+      .legend ul { max-width: none; }
+    }
+    @media (max-width: 380px) { .legend ul { grid-template-columns: 1fr; } }
+    @media (min-width: 900px) and (max-height: 760px) { h1 { font-size: 48px; margin-top: 12px; } .logo { width: 52px; height: 52px; } .lead { margin-bottom: 14px; } .btn { padding-top: 12px; padding-bottom: 12px; } .btn-primary { padding-top: 14px; padding-bottom: 14px; } }
   </style>
 </head>
 <body>
   <main>
-    <img class="logo" src="/tph-oh-island/assets/logo-mark.png" alt="衛生福利部臺北醫院院徽" width="76" height="76">
-    <h1>職醫守護島</h1>
-    <p class="sub">衛生福利部臺北醫院 職業醫學科</p>
-    <p class="lead">以 3D 島嶼介紹職業醫學科的門診與企業臨場健康服務。本院為勞動部職業傷病診治網絡醫院。</p>
-    <div class="actions">
-      <a class="btn btn-primary" href="/tph-oh-island/">進入 3D 服務導覽</a>
-      <a class="btn btn-secondary" href="/tph-oh-island/services.html">文字版服務說明與常見問題</a>
-      <a class="btn btn-secondary" href="/tph-oh-island/misconceptions.html">常見誤解（給事業單位與職護）</a>
+    <div class="brand">
+      <img class="logo" src="/tph-oh-island/assets/logo-mark.png" alt="衛生福利部臺北醫院院徽" width="64" height="64">
+      <h1>職醫守護島</h1>
+      <p class="sub">衛生福利部臺北醫院 職業醫學科</p>
     </div>
-    <ul aria-label="服務項目">
-      <li>職業病與傷害診治</li>
-      <li>企業特約臨場健康服務</li>
-      <li>工作環境危害評估</li>
-      <li>員工工作適應性評估</li>
-      <li>職能復健與重返職場</li>
-      <li>勞動能力減損鑑定</li>
-    </ul>
+    <div class="intro">
+      <p class="lead">以 3D 島嶼介紹職業醫學科的門診與企業臨場健康服務。本院為勞動部職業傷病診治網絡醫院。</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/tph-oh-island/">進入 3D 服務導覽</a>
+        <a class="btn btn-secondary" href="/tph-oh-island/services.html">文字版服務說明與常見問題</a>
+        <a class="btn btn-secondary" href="/tph-oh-island/misconceptions.html">常見誤解（給事業單位與職護）</a>
+      </div>
+    </div>
+    <figure class="map" id="map">
+      <svg class="chart chart--landing" viewBox="-262 -242 524 586" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="職醫守護島海圖：每座島是一項服務"><g class="chart-shoal"><polygon points="55,3 27.5,50.6 -27.5,50.6 -55,3 -27.5,-44.6 27.5,-44.6"/><polygon points="120.9,117.1 93.4,164.7 38.4,164.7 10.9,117.1 38.4,69.5 93.4,69.5"/><polygon points="55,79.1 27.5,126.7 -27.5,126.7 -55,79.1 -27.5,31.4 27.5,31.4"/><polygon points="120.9,41 93.4,88.7 38.4,88.7 10.9,41 38.4,-6.6 93.4,-6.6"/><polygon points="-10.9,41 -38.4,88.7 -93.4,88.7 -120.9,41 -93.4,-6.6 -38.4,-6.6"/><polygon points="55,155.1 27.5,202.8 -27.5,202.8 -55,155.1 -27.5,107.5 27.5,107.5"/><polygon points="-10.9,117.1 -38.4,164.7 -93.4,164.7 -120.9,117.1 -93.4,69.5 -38.4,69.5"/><polygon points="-10.9,-35 -38.4,12.6 -93.4,12.6 -120.9,-35 -93.4,-82.7 -38.4,-82.7"/><circle cx="0" cy="-148" r="27"/><circle cx="165.3" cy="-191.6" r="27"/><circle cx="214.9" cy="118.1" r="27"/><circle cx="-201.8" cy="132.4" r="27"/><circle cx="-82.6" cy="274.9" r="27"/><circle cx="122.9" cy="294.8" r="27"/></g><g class="chart-routes"><line style="--i:0" x1="0" y1="-46" x2="0" y2="-128"/><line style="--i:1" x1="29.9" y1="-35" x2="151.1" y2="-176.9"/><line style="--i:2" x1="111.9" y1="114.7" x2="192.9" y2="115.8"/><line style="--i:3" x1="-111.6" y1="119.6" x2="-180" y2="127.8"/><line style="--i:4" x1="-26" y1="190.1" x2="-70.2" y2="254.7"/><line style="--i:5" x1="30.3" y1="186.8" x2="108.4" y2="276.2"/></g><g class="chart-regions"><a href="/tph-oh-island/?island=xinzhuang" aria-label="新莊區：在 3D 地圖上看這個服務地區"><g class="islet" style="--i:0"><polygon class="islet-cliff" points="15,-146 7.5,-133 -7.5,-133 -15,-146 -7.5,-159 7.5,-159"/><polygon class="islet-top" points="15,-150 7.5,-137 -7.5,-137 -15,-150 -7.5,-163 7.5,-163"/><text x="0" y="-116" text-anchor="middle">新莊區</text></g></a><a href="/tph-oh-island/?island=wugu" aria-label="五股區：在 3D 地圖上看這個服務地區"><g class="islet" style="--i:1"><polygon class="islet-cliff" points="180.3,-189.6 172.8,-176.6 157.8,-176.6 150.3,-189.6 157.8,-202.6 172.8,-202.6"/><polygon class="islet-top" points="180.3,-193.6 172.8,-180.6 157.8,-180.6 150.3,-193.6 157.8,-206.6 172.8,-206.6"/><text x="165.3" y="-159.6" text-anchor="middle">五股區</text></g></a><a href="/tph-oh-island/?island=sanchong" aria-label="三重區：在 3D 地圖上看這個服務地區"><g class="islet" style="--i:2"><polygon class="islet-cliff" points="229.9,120.1 222.4,133.1 207.4,133.1 199.9,120.1 207.4,107.1 222.4,107.1"/><polygon class="islet-top" points="229.9,116.1 222.4,129.1 207.4,129.1 199.9,116.1 207.4,103.1 222.4,103.1"/><text x="214.9" y="150.1" text-anchor="middle">三重區</text></g></a><a href="/tph-oh-island/?island=banqiao" aria-label="板橋區：在 3D 地圖上看這個服務地區"><g class="islet" style="--i:3"><polygon class="islet-cliff" points="-186.8,134.4 -194.3,147.4 -209.3,147.4 -216.8,134.4 -209.3,121.4 -194.3,121.4"/><polygon class="islet-top" points="-186.8,130.4 -194.3,143.4 -209.3,143.4 -216.8,130.4 -209.3,117.4 -194.3,117.4"/><text x="-201.8" y="164.4" text-anchor="middle">板橋區</text></g></a><a href="/tph-oh-island/?island=zhonghe" aria-label="中和區：在 3D 地圖上看這個服務地區"><g class="islet" style="--i:4"><polygon class="islet-cliff" points="-67.6,276.9 -75.1,289.9 -90.1,289.9 -97.6,276.9 -90.1,263.9 -75.1,263.9"/><polygon class="islet-top" points="-67.6,272.9 -75.1,285.9 -90.1,285.9 -97.6,272.9 -90.1,259.9 -75.1,259.9"/><text x="-82.6" y="306.9" text-anchor="middle">中和區</text></g></a><a href="/tph-oh-island/?island=taipei" aria-label="臺北市：在 3D 地圖上看這個服務地區"><g class="islet" style="--i:5"><polygon class="islet-cliff" points="137.9,296.8 130.4,309.8 115.4,309.8 107.9,296.8 115.4,283.8 130.4,283.8"/><polygon class="islet-top" points="137.9,292.8 130.4,305.8 115.4,305.8 107.9,292.8 115.4,279.8 130.4,279.8"/><text x="122.9" y="326.8" text-anchor="middle">臺北市</text></g></a></g><g class="chart-isles"><a href="/tph-oh-island/?island=appraisal" aria-label="勞動能力減損鑑定：在 3D 地圖上看這座島"><g class="isle" data-id="7" style="--i:1;--c:#d97706"><polygon class="isle-cliff" points="-25.9,-31 -45.9,3.6 -85.9,3.6 -105.9,-31 -85.9,-65.7 -45.9,-65.7"/><polygon class="isle-top" points="-25.9,-38 -45.9,-3.4 -85.9,-3.4 -105.9,-38 -85.9,-72.7 -45.9,-72.7"/><polygon class="isle-tile" points="-31.9,-38 -48.9,-8.6 -82.9,-8.6 -99.9,-38 -82.9,-67.5 -48.9,-67.5" fill="#f5dcbe" stroke="#ecbb83"/><g class="isle-icon" transform="translate(-77.3 -57.4) scale(0.95)" stroke="#825720"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></g><text x="-65.9" y="-17" text-anchor="middle" fill="#464132">勞能鑑定</text></g></a><a href="/tph-oh-island/?island=hospital" aria-label="臺北醫院職業醫學科：在 3D 地圖上看這座島"><g class="isle" data-id="0" style="--i:0;--c:#0284c7"><polygon class="isle-cliff" points="40,7 20,41.6 -20,41.6 -40,7 -20,-27.6 20,-27.6"/><polygon class="isle-top" points="40,0 20,34.6 -20,34.6 -40,0 -20,-34.6 20,-34.6"/><polygon class="isle-tile" points="34,0 17,29.4 -17,29.4 -34,0 -17,-29.4 17,-29.4" fill="#ffffff" stroke="#c7e6f8"/><g class="isle-icon" transform="translate(-11.4 -19.4) scale(0.95)" stroke="#0377b3"><path d="M12 7v4"/><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M14 9h-4"/><path d="M18 11h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h2"/><path d="M18 21V5a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16"/></g><text x="0" y="21" text-anchor="middle" fill="#07517b">臺北醫院</text></g></a><a href="/tph-oh-island/?island=clinic" aria-label="職業病與傷害診治：在 3D 地圖上看這座島"><g class="isle" data-id="3" style="--i:1;--c:#3b82f6"><polygon class="isle-cliff" points="105.9,45 85.9,79.7 45.9,79.7 25.9,45 45.9,10.4 85.9,10.4"/><polygon class="isle-top" points="105.9,38 85.9,72.7 45.9,72.7 25.9,38 45.9,3.4 85.9,3.4"/><polygon class="isle-tile" points="99.9,38 82.9,67.5 48.9,67.5 31.9,38 48.9,8.6 82.9,8.6" fill="#ccdffd" stroke="#9dc1fb"/><g class="isle-icon" transform="translate(54.5 18.6) scale(0.95)" stroke="#265dab"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></g><text x="65.9" y="59" text-anchor="middle" fill="#184477">職業病</text></g></a><a href="/tph-oh-island/?island=rehab" aria-label="職能復健與重返職場：在 3D 地圖上看這座島"><g class="isle" data-id="4" style="--i:1;--c:#10b981"><polygon class="isle-cliff" points="-25.9,45 -45.9,79.7 -85.9,79.7 -105.9,45 -85.9,10.4 -45.9,10.4"/><polygon class="isle-top" points="-25.9,38 -45.9,72.7 -85.9,72.7 -105.9,38 -85.9,3.4 -45.9,3.4"/><polygon class="isle-tile" points="-31.9,38 -48.9,67.5 -82.9,67.5 -99.9,38 -82.9,8.6 -48.9,8.6" fill="#c1edde" stroke="#88dcc0"/><g class="isle-icon" transform="translate(-77.3 18.6) scale(0.95)" stroke="#0d7d67"><circle cx="16" cy="4" r="1"/><path d="m18 19 1-7-6 1"/><path d="m5 8 3-3 5.5 3-2.36 3.5"/><path d="M4.24 14.5a5 5 0 0 0 6.88 6"/><path d="M13.76 17.5a5 5 0 0 0-6.88-6"/></g><text x="-65.9" y="59" text-anchor="middle" fill="#0c5455">職能復健</text></g></a><a href="/tph-oh-island/?island=fitness" aria-label="員工工作適應性評估：在 3D 地圖上看這座島"><g class="isle" data-id="2" style="--i:1;--c:#06b6d4"><polygon class="isle-cliff" points="40,83.1 20,117.7 -20,117.7 -40,83.1 -20,48.4 20,48.4"/><polygon class="isle-top" points="40,76.1 20,110.7 -20,110.7 -40,76.1 -20,41.4 20,41.4"/><polygon class="isle-tile" points="34,76.1 17,105.5 -17,105.5 -34,76.1 -17,46.6 17,46.6" fill="#beecf4" stroke="#83dbea"/><g class="isle-icon" transform="translate(-11.4 56.7) scale(0.95)" stroke="#087b97"><path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/></g><text x="0" y="97.1" text-anchor="middle" fill="#09536d">適性評估</text></g></a><a href="/tph-oh-island/?island=hazard" aria-label="工作環境危害評估：在 3D 地圖上看這座島"><g class="isle" data-id="1" style="--i:2;--c:#f59e0b"><polygon class="isle-cliff" points="105.9,121.1 85.9,155.7 45.9,155.7 25.9,121.1 45.9,86.5 85.9,86.5"/><polygon class="isle-top" points="105.9,114.1 85.9,148.7 45.9,148.7 25.9,114.1 45.9,79.5 85.9,79.5"/><polygon class="isle-tile" points="99.9,114.1 82.9,143.6 48.9,143.6 31.9,114.1 48.9,84.7 82.9,84.7" fill="#fce6c0" stroke="#facf85"/><g class="isle-icon" transform="translate(54.5 94.7) scale(0.95)" stroke="#926d23"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/><path d="M4 6h.01"/><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"/><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"/><path d="M12 18h.01"/><path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"/><circle cx="12" cy="12" r="2"/><path d="m13.41 10.59 5.66-5.66"/></g><text x="65.9" y="135.1" text-anchor="middle" fill="#4e4c33">危害評估</text></g></a><a href="/tph-oh-island/?island=health" aria-label="健檢分析與健康管理：在 3D 地圖上看這座島"><g class="isle" data-id="6" style="--i:2;--c:#ec4899"><polygon class="isle-cliff" points="-25.9,121.1 -45.9,155.7 -85.9,155.7 -105.9,121.1 -85.9,86.5 -45.9,86.5"/><polygon class="isle-top" points="-25.9,114.1 -45.9,148.7 -85.9,148.7 -105.9,114.1 -85.9,79.5 -45.9,79.5"/><polygon class="isle-tile" points="-31.9,114.1 -48.9,143.6 -82.9,143.6 -99.9,114.1 -82.9,84.7 -48.9,84.7" fill="#facfe4" stroke="#f6a4cc"/><g class="isle-icon" transform="translate(-77.3 94.7) scale(0.95)" stroke="#8d3b75"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></g><text x="-65.9" y="135.1" text-anchor="middle" fill="#4c335c">健檢分析</text></g></a><a href="/tph-oh-island/?island=plans" aria-label="四大計畫指導與法規諮詢：在 3D 地圖上看這座島"><g class="isle" data-id="5" style="--i:2;--c:#8b5cf6"><polygon class="isle-cliff" points="40,159.1 20,193.8 -20,193.8 -40,159.1 -20,124.5 20,124.5"/><polygon class="isle-top" points="40,152.1 20,186.8 -20,186.8 -40,152.1 -20,117.5 20,117.5"/><polygon class="isle-tile" points="34,152.1 17,181.6 -17,181.6 -34,152.1 -17,122.7 17,122.7" fill="#e1d5fd" stroke="#c5aefb"/><g class="isle-icon" transform="translate(-11.4 132.7) scale(0.95)" stroke="#5547ab"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></g><text x="0" y="173.1" text-anchor="middle" fill="#303977">四大計畫</text></g></a></g><g class="chart-compass" transform="translate(-206 268)"><circle r="17"/><g transform="rotate(60)"><path d="M0 -24 L4.5 0 L0 4 L-4.5 0 Z"/><path class="s" d="M0 24 L4.5 0 L0 -4 L-4.5 0 Z"/></g><text x="28.5" y="-12.5" text-anchor="middle">N</text></g></svg>
+      <figcaption class="map-hint">點一座島，直接到 3D 地圖上的那座島</figcaption>
+      <button type="button" class="map-pause" id="mapPause" aria-pressed="false">暫停動畫</button>
+    </figure>
+    <div class="legend">
+      <ul aria-label="服務項目">
+        <li data-isle="3" style="--c:#3b82f6">職業病與傷害診治</li>
+        <li style="--c:#549620">企業特約臨場健康服務</li>
+        <li data-isle="1" style="--c:#f59e0b">工作環境危害評估</li>
+        <li data-isle="2" style="--c:#06b6d4">員工工作適應性評估</li>
+        <li data-isle="4" style="--c:#10b981">職能復健與重返職場</li>
+        <li data-isle="7" style="--c:#d97706">勞動能力減損鑑定</li>
+      </ul>
+    </div>
     <footer>
       新北市新莊區思源路127號（醫療大樓門診區）｜(02) 2276-5566 分機 3242、3244<br>
       <a href="https://www.tph.mohw.gov.tw/?aid=60&amp;pid=225">衛生福利部臺北醫院 職業醫學科 官方網頁</a>
     </footer>
   </main>
+  <script>
+    // 暫停／播放海圖上的動態（海水起伏、航線流動）
+    (function () {
+      var map = document.getElementById('map'), btn = document.getElementById('mapPause');
+      btn.addEventListener('click', function () {
+        var p = map.classList.toggle('paused');
+        btn.setAttribute('aria-pressed', p ? 'true' : 'false');
+        btn.textContent = p ? '播放動畫' : '暫停動畫';
+      });
+      // 滑過（或鍵盤切到）圖例的服務項目時，海圖上對應的島跟著浮起
+      document.querySelectorAll('.legend li[data-isle]').forEach(function (li) {
+        var isle = map.querySelector('.isle[data-id="' + li.getAttribute('data-isle') + '"]');
+        if (!isle) return;
+        li.addEventListener('mouseenter', function () { isle.classList.add('is-hot'); });
+        li.addEventListener('mouseleave', function () { isle.classList.remove('is-hot'); });
+      });
+    })();
+  </script>
 </body>
 </html>
