@@ -47,6 +47,10 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
+    // 使用者在守護島的「隱私權說明」裡選擇不提供瀏覽統計時，這一頁也停止傳送（設定存在這台裝置的瀏覽器）
+    try { if (localStorage.getItem('tph-ohs-noanalytics') === '1') window['ga-disable-G-D66JKDGD3F'] = true; } catch (e) { /* 隱私模式 */ }
+    // 只有正式網站才統計：本機預覽、測試時的點擊不混進正式的瀏覽數據
+    if (location.hostname !== 'nursingwork.github.io') window['ga-disable-G-D66JKDGD3F'] = true;
     gtag('config', 'G-D66JKDGD3F', { allow_google_signals: false, allow_ad_personalization_signals: false });
   </script>
 
